@@ -1,0 +1,49 @@
+{
+  "Coorg, Karnataka": {
+    "places": ["Abbey Falls", "Raja's Seat", "Dubare Elephant Camp"],
+    "hiddenGems": ["Chelavara Falls", "Chiklihole Reservoir"],
+    "nearbyTrips": ["Mysuru, Karnataka", "Bengaluru, Karnataka", "Wayanad, Kerala"]
+  },
+
+  "Goa": {
+    "places": ["Baga Beach", "Fort Aguada", "Anjuna Beach"],
+    "hiddenGems": ["Butterfly Beach", "Divar Island"],
+    "nearbyTrips": ["Gokarna, Karnataka", "Udupi, Karnataka"]
+  },
+
+  "Udupi, Karnataka": {
+    "places": ["Malpe Beach", "St. Mary's Island", "Sri Krishna Temple"],
+    "hiddenGems": ["Mattu Beach", "Hoode Beach"],
+    "nearbyTrips": ["Mangaluru, Karnataka", "Goa", "Coorg, Karnataka"]
+  },
+
+  "Bengaluru, Karnataka": {
+    "places": ["Lalbagh Botanical Garden", "Cubbon Park", "Bangalore Palace"],
+    "hiddenGems": ["Avalahalli Forest", "Kaikondrahalli Lake"],
+    "nearbyTrips": ["Mysuru, Karnataka", "Coorg, Karnataka", "Chikkamagaluru, Karnataka"]
+  },
+
+  "Mysuru, Karnataka": {
+    "places": ["Mysore Palace", "Chamundi Hills", "Brindavan Gardens"],
+    "hiddenGems": ["Kukkarahalli Lake", "Somanathapura Temple"],
+    "nearbyTrips": ["Bengaluru, Karnataka", "Coorg, Karnataka", "Ooty, Tamil Nadu"]
+  },
+
+  "Chikkamagaluru, Karnataka": {
+    "places": ["Mullayanagiri", "Baba Budangiri", "Hirekolale Lake"],
+    "hiddenGems": ["Jhari Falls", "Ayyanakere Lake"],
+    "nearbyTrips": ["Bengaluru, Karnataka", "Coorg, Karnataka", "Mysuru, Karnataka"]
+  },
+
+  "Ooty, Tamil Nadu": {
+    "places": ["Ooty Lake", "Botanical Garden", "Doddabetta Peak"],
+    "hiddenGems": ["Avalanche Lake", "Emerald Lake"],
+    "nearbyTrips": ["Mysuru, Karnataka", "Coorg, Karnataka", "Kodaikanal, Tamil Nadu"]
+  },
+
+  "Kodaikanal, Tamil Nadu": {
+    "places": ["Kodaikanal Lake", "Coaker's Walk", "Pillar Rocks"],
+    "hiddenGems": ["Poombarai Village", "Mannavanur Lake"],
+    "nearbyTrips": ["Ooty, Tamil Nadu", "Munnar, Kerala", "Mysuru, Karnataka"]
+  }
+}

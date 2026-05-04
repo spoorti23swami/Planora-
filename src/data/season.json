@@ -1,0 +1,37 @@
+{
+  "Udupi, Karnataka": {
+    "summer": "Beaches are great, but waterfalls nearby may have low water.",
+    "monsoon": "Sea conditions may be rough. Island trips can be affected.",
+    "winter": "Best season for beaches, islands, and temples."
+  },
+
+  "Bengaluru, Karnataka": {
+    "summer": "Lakes and gardens are good options. Nearby waterfalls may have low water levels.",
+    "monsoon": "Some trekking spots may be slippery due to rain.",
+    "winter": "Best season for sightseeing and outdoor travel."
+  },
+
+  "Mysuru, Karnataka": {
+    "summer": "Outdoor sightseeing can be hot during midday. Visit gardens in evening.",
+    "monsoon": "Rain may affect hill viewpoints and garden visits.",
+    "winter": "Best season for palace visits and city sightseeing."
+  },
+
+  "Chikkamagaluru, Karnataka": {
+    "summer": "Pleasant climate. Some waterfalls may have lower water flow.",
+    "monsoon": "Best greenery season, but roads and trekking trails may be slippery.",
+    "winter": "Best season for coffee estates, trekking, and viewpoints."
+  },
+
+  "Ooty, Tamil Nadu": {
+    "summer": "Peak travel season with pleasant weather. Book stays early.",
+    "monsoon": "Rain and fog may affect road travel and sightseeing.",
+    "winter": "Cold and scenic season, perfect for hill station trips."
+  },
+
+  "Kodaikanal, Tamil Nadu": {
+    "summer": "Pleasant climate and ideal for family trips.",
+    "monsoon": "Rainy weather may affect viewpoints and outdoor activities.",
+    "winter": "Cool and scenic season, great for couples and peaceful stays."
+  }
+}

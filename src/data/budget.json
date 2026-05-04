@@ -1,0 +1,67 @@
+{
+  "Udupi, Karnataka": {
+    "low": 5000,
+    "medium": 10000,
+    "high": 18000
+  },
+  "Bengaluru, Karnataka": {
+    "low": 6000,
+    "medium": 12000,
+    "high": 22000
+  },
+  "Mysuru, Karnataka": {
+    "low": 5000,
+    "medium": 10000,
+    "high": 18000
+  },
+  "Chikkamagaluru, Karnataka": {
+    "low": 6500,
+    "medium": 13000,
+    "high": 24000
+  },
+  "Coorg, Karnataka": {
+    "low": 7000,
+    "medium": 14000,
+    "high": 26000
+  },
+  "Goa": {
+    "low": 8000,
+    "medium": 16000,
+    "high": 32000
+  },
+  "Ooty, Tamil Nadu": {
+    "low": 6500,
+    "medium": 13000,
+    "high": 24000
+  },
+  "Kodaikanal, Tamil Nadu": {
+    "low": 6800,
+    "medium": 13500,
+    "high": 25000
+  },
+  "Hyderabad, Telangana": {
+    "low": 5800,
+    "medium": 11500,
+    "high": 22000
+  },
+  "Chennai, Tamil Nadu": {
+    "low": 6000,
+    "medium": 12000,
+    "high": 23000
+  },
+  "Munnar, Kerala": {
+    "low": 7000,
+    "medium": 14000,
+    "high": 26000
+  },
+  "Mumbai, Maharashtra": {
+    "low": 7500,
+    "medium": 15000,
+    "high": 30000
+  },
+  "Pune, Maharashtra": {
+    "low": 5500,
+    "medium": 11000,
+    "high": 21000
+  }
+}

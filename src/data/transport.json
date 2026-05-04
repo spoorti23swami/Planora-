@@ -1,0 +1,37 @@
+{
+  "Udupi, Karnataka": {
+    "bus": 700,
+    "train": 950,
+    "car": 3000
+  },
+
+  "Bengaluru, Karnataka": {
+    "bus": 700,
+    "train": 1000,
+    "car": 3000
+  },
+
+  "Mysuru, Karnataka": {
+    "bus": 600,
+    "train": 900,
+    "car": 2500
+  },
+
+  "Chikkamagaluru, Karnataka": {
+    "bus": 750,
+    "train": 1100,
+    "car": 3200
+  },
+
+  "Ooty, Tamil Nadu": {
+    "bus": 900,
+    "train": 1300,
+    "car": 3600
+  },
+
+  "Kodaikanal, Tamil Nadu": {
+    "bus": 850,
+    "train": 1250,
+    "car": 3500
+  }
+}

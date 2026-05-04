@@ -1,0 +1,110 @@
+{
+  "Udupi, Karnataka": {
+    "mustTry": [
+      "Udupi Masala Dosa",
+      "Goli Baje",
+      "Temple Prasadam",
+      "Filter Coffee"
+    ],
+    "budgetFood": [
+      "Local Tiffin Centers",
+      "Veg Meals",
+      "Beachside Snacks"
+    ],
+    "premiumFood": [
+      "Sea View Dining",
+      "Multi Cuisine Resorts"
+    ]
+  },
+
+  "Bengaluru, Karnataka": {
+    "mustTry": [
+      "Benne Dosa",
+      "Bisi Bele Bath",
+      "Filter Coffee",
+      "Donne Biryani"
+    ],
+    "budgetFood": [
+      "Darshini Breakfast",
+      "Street Chats",
+      "South Indian Meals"
+    ],
+    "premiumFood": [
+      "Rooftop Dining",
+      "Microbrewery Dining",
+      "Fine Dining Restaurants"
+    ]
+  },
+
+  "Mysuru, Karnataka": {
+    "mustTry": [
+      "Mysore Pak",
+      "Mysore Masala Dosa",
+      "Filter Coffee",
+      "Kesari Bath"
+    ],
+    "budgetFood": [
+      "Local Tiffin Centers",
+      "Meals Hotels",
+      "Street Snacks"
+    ],
+    "premiumFood": [
+      "Royal Dining Experience",
+      "Heritage Restaurants"
+    ]
+  },
+
+  "Chikkamagaluru, Karnataka": {
+    "mustTry": [
+      "Chikkamagaluru Coffee",
+      "Akki Roti",
+      "Neer Dosa",
+      "Chicken Curry"
+    ],
+    "budgetFood": [
+      "Homestay Meals",
+      "Small Cafes",
+      "Local Meals"
+    ],
+    "premiumFood": [
+      "Estate Cafe Dining",
+      "Luxury Resort Dining"
+    ]
+  },
+
+  "Ooty, Tamil Nadu": {
+    "mustTry": [
+      "Homemade Chocolates",
+      "Ooty Varkey",
+      "Tea",
+      "South Indian Breakfast"
+    ],
+    "budgetFood": [
+      "Bakery Snacks",
+      "Veg Meals",
+      "Tea Stall Foods"
+    ],
+    "premiumFood": [
+      "Hill View Dining",
+      "Colonial Style Restaurants"
+    ]
+  },
+
+  "Kodaikanal, Tamil Nadu": {
+    "mustTry": [
+      "Homemade Chocolates",
+      "Cheese Toast",
+      "Fresh Carrots",
+      "Hot Tea"
+    ],
+    "budgetFood": [
+      "Local Cafes",
+      "Street Corn",
+      "Veg Meals"
+    ],
+    "premiumFood": [
+      "Lake View Dining",
+      "Luxury Resort Restaurants"
+    ]
+  }
+}
