@@ -30,7 +30,6 @@ export default async function Result() {
   const budget = Number(user.budget);
 
   let budgetType = "Premium Budget";
-
   if (cityBudget) {
     if (budget <= cityBudget.low) budgetType = "Low Budget";
     else if (budget <= cityBudget.medium) budgetType = "Medium Budget";
@@ -42,11 +41,14 @@ export default async function Result() {
   let planHTML = "";
 
   for (let i = 1; i <= days; i++) {
+    const placesArr = cityInfo.places || ["City Center"];
+    const gemsArr = cityInfo.hiddenGems || ["Local Spot"];
 
-    const p1 = cityInfo.places[(i * 2) % cityInfo.places.length];
-    const p2 = cityInfo.places[(i * 2 + 1) % cityInfo.places.length];
+    const p1 = placesArr[(i * 2) % placesArr.length];
+    const p2 = placesArr[(i * 2 + 1) % placesArr.length];
+    const p3 = placesArr[(i * 2 + 2) % placesArr.length];
 
-    const gem = cityInfo.hiddenGems[i % cityInfo.hiddenGems.length];
+    const gem = gemsArr[i % gemsArr.length];
 
     const mustTry = cityFood?.mustTry || [];
     const budgetFood = cityFood?.budgetFood || [];
@@ -67,12 +69,12 @@ export default async function Result() {
         <h3>Day ${i}</h3>
 
         <p>🌄 Morning: Visit ${p1} & ${p2}</p>
+        <p>🍽️ Afternoon: Explore ${p3}</p>
 
-        <p>🍽️ Must Try: <strong>${dish}</strong></p>
+        <p>🍜 Must Try: <strong>${dish}</strong></p>
         <p>📍 Best Place: ${placeSuggestion}</p>
 
         <p>🌇 Evening: Explore ${gem}</p>
-
         <p>🌙 Night: Cafe / Walk / Relax</p>
       </div>
     `;
@@ -94,26 +96,26 @@ export default async function Result() {
 
         <p><strong>Food Preferences:</strong> ${user.foodType.join(", ")}</p>
 
-        <hr style="margin:20px 0">
+        <hr>
 
         <h3>🌦 Season Tip</h3>
         <p>${seasonTip}</p>
 
-        <hr style="margin:20px 0">
+        <hr>
 
         <h3>🚗 Transport Cost</h3>
         <p>Bus: ₹${cityTransport?.bus ?? "N/A"}</p>
         <p>Train: ₹${cityTransport?.train ?? "N/A"}</p>
         <p>Car: ₹${cityTransport?.car ?? "N/A"}</p>
 
-        <hr style="margin:20px 0">
+        <hr>
 
         <h3>📅 Day Wise Plan</h3>
         ${planHTML}
 
-        <hr style="margin:20px 0">
+        <hr>
 
-        <h3>📍 Nearby Places (Select to include)</h3>
+        <h3>📍 Nearby Places (Optional)</h3>
 
         <div class="grid">
           ${cityInfo.nearbyTrips.map(place => `
@@ -137,40 +139,63 @@ export default async function Result() {
   `;
 }
 
-/* SMART SPLIT */
+/* FINAL SPLIT LOGIC */
 window.generateFinalTrip = async function () {
   const selectedPlaces = [...document.querySelectorAll(".nearbyCheck:checked")]
     .map(item => item.value);
-
-  if (selectedPlaces.length === 0) {
-    alert("Select at least one nearby place");
-    return;
-  }
 
   const user = JSON.parse(localStorage.getItem("tripData"));
   const totalDays = Number(user.days);
 
   const placesData = await fetch("./src/data/places.json").then(r => r.json());
 
-  const allCities = [user.destination, ...selectedPlaces];
+  // ✅ FIX: no alert, fallback to main city
+  const allCities = selectedPlaces.length > 0
+    ? [user.destination, ...selectedPlaces]
+    : [user.destination];
 
-  const daysPerCity = Math.floor(totalDays / allCities.length) || 1;
+  const baseDays = Math.floor(totalDays / allCities.length);
+  let extraDays = totalDays % allCities.length;
+
+  let cityPlans = [];
+
+  allCities.forEach(city => {
+    let daysForCity = baseDays;
+
+    if (extraDays > 0) {
+      daysForCity++;
+      extraDays--;
+    }
+
+    cityPlans.push({ city, days: daysForCity });
+  });
 
   let dayCounter = 1;
   let finalPlan = "";
 
-  allCities.forEach(city => {
-    const cityData = placesData[city];
+  cityPlans.forEach(plan => {
+    const city = plan.city;
+    const cityData = placesData[city] || {};
 
-    for (let i = 0; i < daysPerCity; i++) {
-      const place = cityData?.places[i % cityData.places.length] || city;
-      const gem = cityData?.hiddenGems?.[i % cityData.hiddenGems.length] || "Local Spot";
+    const placesArr = cityData.places || ["City Center"];
+    const gemsArr = cityData.hiddenGems || ["Local Spot"];
+
+    for (let i = 0; i < plan.days; i++) {
+      const p1 = placesArr[(i * 2) % placesArr.length];
+      const p2 = placesArr[(i * 2 + 1) % placesArr.length];
+      const p3 = placesArr[(i * 2 + 2) % placesArr.length];
+
+      const gem = gemsArr[i % gemsArr.length];
 
       finalPlan += `
         <div class="day-card">
           <h3>Day ${dayCounter} — ${city}</h3>
-          <p>🌄 Morning: Visit ${place}</p>
-          <p>🌆 Evening: Explore ${gem}</p>
+
+          <p>🌄 Morning: Visit ${p1} & ${p2}</p>
+          <p>🍽️ Afternoon: Explore ${p3}</p>
+
+          <p>🌇 Evening: Explore ${gem}</p>
+          <p>🌙 Night: Relax / Walk</p>
         </div>
       `;
 
@@ -184,11 +209,50 @@ window.generateFinalTrip = async function () {
       <div class="card">
         <h2>✨ Smart Split Trip Plan</h2>
         ${finalPlan}
+
+        <br>
+
+        <button onclick="confirmTrip()">Confirm Trip ✅</button>
       </div>
     </div>
   `;
 
   document.getElementById("app").appendChild(wrapper);
+};
+
+/* CONFIRM TRIP + RECEIPT */
+window.confirmTrip = function () {
+  const user = JSON.parse(localStorage.getItem("tripData"));
+
+  const receipt = `
+✈️ TRIP CONFIRMATION RECEIPT
+
+Name: ${user.name}
+Destination: ${user.destination}
+Days: ${user.days}
+Members: ${user.members}
+Travel Type: ${user.travelType}
+Budget: ₹${user.budget}
+
+Food Preferences: ${user.foodType.join(", ")}
+
+Status: CONFIRMED ✅
+Booking ID: TRIP-${Math.floor(Math.random() * 100000)}
+
+Enjoy your trip 🎉
+  `;
+
+  const blob = new Blob([receipt], { type: "text/plain" });
+  const url = URL.createObjectURL(blob);
+
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "TripReceipt.txt";
+  a.click();
+
+  URL.revokeObjectURL(url);
+
+  alert("Trip Confirmed! Receipt Downloaded ✅");
 };
 
 window.goHome = async function () {

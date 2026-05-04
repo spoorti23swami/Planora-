@@ -45,5 +45,10 @@
     "places": ["Kodaikanal Lake", "Coaker's Walk", "Pillar Rocks"],
     "hiddenGems": ["Poombarai Village", "Mannavanur Lake"],
     "nearbyTrips": ["Ooty, Tamil Nadu", "Munnar, Kerala", "Mysuru, Karnataka"]
-  }
+  },
+  "Wayanad, Kerala": {
+  "places": ["Edakkal Caves", "Banasura Sagar Dam", "Pookode Lake"],
+  "hiddenGems": ["Kuruva Island", "Meenmutty Waterfalls"],
+  "nearbyTrips": ["Coorg, Karnataka", "Ooty, Tamil Nadu"]
+}
 }
