@@ -1,0 +1,1 @@
+Planora is a travel planning application designed to simplify how people plan their trips. It focuses on creating personalized itineraries based on user preferences such as budget, time, and interests, while also helping users explore must-visit places and local food experiences.
